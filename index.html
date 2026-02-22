@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Job Application Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<div class="w-[80%] mx-auto py-10">
+
+  <!-- Job Title -->
+  <h1 class="text-3xl font-bold text-blue-900 mb-6">
+    Job Application Tracker
+  </h1>
+
+  <!-- Start -->
+  <div class="grid grid-cols-3 gap-4 mb-8">
+    <div class="bg-white shadow-sm p-4 rounded">
+      <p class="text-gray-500 text-sm">Total</p>
+      <p id="totalCount" class="text-2xl font-bold">0</p>
+    </div>
+
+    <div class="bg-white shadow-sm p-4 rounded">
+      <p class="text-gray-500 text-sm">Interview</p>
+      <p id="interviewCount" class="text-2xl font-bold text-green-600">0</p>
+    </div>
+
+    <div class="bg-white shadow-sm p-4 rounded">
+      <p class="text-gray-500 text-sm">Rejected</p>
+      <p id="rejectedCount" class="text-2xl font-bold text-red-600">0</p>
+    </div>
+  </div>
+
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-lg font-semibold text-blue-900">Available Jobs</h2>
+    <span id="jobNumber" class="text-sm text-gray-500">0 jobs</span>
+  </div>
+
+  <div class="flex gap-2 mb-6">
+    <button id="allBtn" class="px-4 py-1 bg-blue-600 text-white rounded text-sm">All</button>
+    <button id="interviewBtn" class="px-4 py-1 bg-gray-200 rounded text-sm">Interview</button>
+    <button id="rejectedBtn" class="px-4 py-1 bg-gray-200 rounded text-sm">Rejected</button>
+  </div>
+
+  <!-- JOB CONTAINER -->
+  <div id="jobContainer" class="space-y-4">
+
+  <!-- Card--1 -->
+<div class="jobCard bg-white p-6 rounded shadow-sm flex justify-between">
+  <div>
+    <h3 class="font-semibold text-blue-900">Mobile First Corp</h3>
+    <p class="text-sm text-gray-500">React Native Developer</p>
+    <p class="text-sm text-gray-400 mt-1">Remote • Full-time • $130k-$175k</p>
+    <span class="status inline-block mt-3 px-2 py-1 text-xs bg-gray-200 rounded">NOT APPLIED</span>
+    <div class="mt-4 flex gap-2">
+      <button class="interviewBtn px-3 py-1 text-xs bg-green-100 text-green-700 rounded">INTERVIEW</button>
+      <button class="rejectBtn px-3 py-1 text-xs bg-red-100 text-red-700 rounded">REJECTED</button>
+    </div>
+  </div>
+  <button class="deleteBtn text-lg text-red-700"><i class="fa-solid fa-trash-can"></i></button>
+</div>
+
+<!-- Card--2 -->
+<div class="jobCard bg-white p-6 rounded shadow-sm flex justify-between mt-4">
+  <div>
+    <h3 class="font-semibold text-blue-900">TechFlow Inc</h3>
+    <p class="text-sm text-gray-500">Frontend Engineer (React)</p>
+    <p class="text-sm text-gray-400 mt-1">New York • Hybrid • $110k-$140k</p>
+    <span class="status inline-block mt-3 px-2 py-1 text-xs bg-gray-200 rounded">NOT APPLIED</span>
+    <div class="mt-4 flex gap-2">
+      <button class="interviewBtn px-3 py-1 text-xs bg-green-100 text-green-700 rounded">INTERVIEW</button>
+      <button class="rejectBtn px-3 py-1 text-xs bg-red-100 text-red-700 rounded">REJECTED</button>
+    </div>
+  </div>
+  <button class="deleteBtn text-lg text-red-700"><i class="fa-solid fa-trash-can"></i></button>
+</div>
+
+<!-- Card--3 -->
+<div class="jobCard bg-white p-6 rounded shadow-sm flex justify-between mt-4">
+  <div>
+    <h3 class="font-semibold text-blue-900">DataSafe Systems</h3>
+    <p class="text-sm text-gray-500">Node.js Developer</p>
+    <p class="text-sm text-gray-400 mt-1">Remote • Contract • $80/hr</p>
+    <span class="status inline-block mt-3 px-2 py-1 text-xs bg-gray-200 rounded">NOT APPLIED</span>
+    <div class="mt-4 flex gap-2">
+      <button class="interviewBtn px-3 py-1 text-xs bg-green-100 text-green-700 rounded">INTERVIEW</button>
+      <button class="rejectBtn px-3 py-1 text-xs bg-red-100 text-red-700 rounded">REJECTED</button>
+    </div>
+  </div>
+  <button class="deleteBtn text-lg text-red-700"><i class="fa-solid fa-trash-can"></i></button>
+</div>
+
+<!-- Card--4 -->
+<div class="jobCard bg-white p-6 rounded shadow-sm flex justify-between mt-4">
+  <div>
+    <h3 class="font-semibold text-blue-900">Creative Pixel</h3>
+    <p class="text-sm text-gray-500">Senior UI/UX Designer</p>
+    <p class="text-sm text-gray-400 mt-1">London • Full-time • £60k-£80k</p>
+    <span class="status inline-block mt-3 px-2 py-1 text-xs bg-gray-200 rounded">NOT APPLIED</span>
+    <div class="mt-4 flex gap-2">
+      <button class="interviewBtn px-3 py-1 text-xs bg-green-100 text-green-700 rounded">INTERVIEW</button>
+      <button class="rejectBtn px-3 py-1 text-xs bg-red-100 text-red-700 rounded">REJECTED</button>
+    </div>
+  </div>
+  <button class="deleteBtn text-red-700 text-lg"><i class="fa-solid fa-trash-can"></i></button>
+</div>
+
+<!-- Card--5 -->
+<div class="jobCard bg-white p-6 rounded shadow-sm flex justify-between mt-4">
+  <div>
+    <h3 class="font-semibold text-blue-900">Swift Solutions</h3>
+    <p class="text-sm text-gray-500">Full Stack MERN Developer</p>
+    <p class="text-sm text-gray-400 mt-1">Remote • Full-time • $100k-$130k</p>
+    <span class="status inline-block mt-3 px-2 py-1 text-xs bg-gray-200 rounded">NOT APPLIED</span>
+    <div class="mt-4 flex gap-2">
+      <button class="interviewBtn px-3 py-1 text-xs bg-green-100 text-green-700 rounded">INTERVIEW</button>
+      <button class="rejectBtn px-3 py-1 text-xs bg-red-100 text-red-700 rounded">REJECTED</button>
+    </div>
+  </div>
+  <button class="deleteBtn text-lg text-red-700"><i class="fa-solid fa-trash-can"></i></button>
+</div>
+
+<!-- Card--6 -->
+<div class="jobCard bg-white p-6 rounded shadow-sm flex justify-between mt-4">
+  <div>
+    <h3 class="font-semibold text-blue-900">CloudSync</h3>
+    <p class="text-sm text-gray-500">Software Engineer (Go)</p>
+    <p class="text-sm text-gray-400 mt-1">Berlin • On-site • €70k-€90k</p>
+    <span class="status inline-block mt-3 px-2 py-1 text-xs bg-gray-200 rounded">NOT APPLIED</span>
+    <div class="mt-4 flex gap-2">
+      <button class="interviewBtn px-3 py-1 text-xs bg-green-100 text-green-700 rounded">INTERVIEW</button>
+      <button class="rejectBtn px-3 py-1 text-xs bg-red-100 text-red-700 rounded">REJECTED</button>
+    </div>
+  </div>
+  <button class="deleteBtn text-lg text-red-700"><i class="fa-solid fa-trash-can"></i></button>
+</div>
+
+<!-- Card--7 -->
+<div class="jobCard bg-white p-6 rounded shadow-sm flex justify-between mt-4">
+  <div>
+    <h3 class="font-semibold text-blue-900">BugFree Ltd</h3>
+    <p class="text-sm text-gray-500">QA Automation Engineer</p>
+    <p class="text-sm text-gray-400 mt-1">Remote • Full-time • $90k-$110k</p>
+    <span class="status inline-block mt-3 px-2 py-1 text-xs bg-gray-200 rounded">NOT APPLIED</span>
+    <div class="mt-4 flex gap-2">
+      <button class="interviewBtn px-3 py-1 text-xs bg-green-100 text-green-700 rounded">INTERVIEW</button>
+      <button class="rejectBtn px-3 py-1 text-xs bg-red-100 text-red-700 rounded">REJECTED</button>
+    </div>
+  </div>
+  <button class="deleteBtn  text-lg text-red-700"><i class="fa-solid fa-trash-can"></i></button>
+</div>
+
+<!-- Card--8 -->
+<div class="jobCard bg-white p-6 rounded shadow-sm flex justify-between mt-4">
+  <div>
+    <h3 class="font-semibold text-blue-900">Infrastructure Pro</h3>
+    <p class="text-sm text-gray-500">DevOps Engineer (AWS)</p>
+    <p class="text-sm text-gray-400 mt-1">Remote • Full-time • $140k-$180k</p>
+    <span class="status inline-block mt-3 px-2 py-1 text-xs bg-gray-200 rounded">NOT APPLIED</span>
+    <div class="mt-4 flex gap-2">
+      <button class="interviewBtn px-3 py-1 text-xs bg-green-100 text-green-700 rounded">INTERVIEW</button>
+      <button class="rejectBtn px-3 py-1 text-xs bg-red-100 text-red-700 rounded">REJECTED</button>
+    </div>
+  </div>
+  <button class="deleteBtn  text-lg text-red-700"><i class="fa-solid fa-trash-can"></i></button>
+</div>
+
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div id="emptyState" class="hidden bg-white p-16 rounded shadow-sm text-center mt-6 ">
+    <div class="text-6xl text-blue-300 mb-4 flex justify-center items-center">
+      <img src="./images/jobs.png" alt="">
+    </div>
+    <p class="text-xl font-semibold text-gray-600">No jobs available</p>
+    <p class="text-sm text-gray-400">Check back soon for new job opportunities</p>
+  </div>
+
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
